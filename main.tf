@@ -29,7 +29,7 @@ resource "aws_s3_bucket" "demo" {
     Project     = "oidc-demo"
     Environment = "dev"
     ManagedBy   = "terraform"
-    Owner       ="Gayathri"
+    Owner       = "Gayathri"
   }
 }
 
