@@ -33,6 +33,18 @@ resource "aws_s3_bucket" "demo" {
   }
 }
 
+resource "aws_s3_bucket" "rehearsal" {
+  bucket = "oidc-demo-rehearsal-${data.aws_caller_identity.current.account_id}"
+
+  tags = {
+    Project     = "oidc-demo"
+    Environment = "dev"
+    ManagedBy   = "terraform"
+    Owner       = "Gayathri"
+    Demo        = "rehearsal"
+  }
+}
+
 output "bucket_name" {
   value = aws_s3_bucket.demo.bucket
 }
