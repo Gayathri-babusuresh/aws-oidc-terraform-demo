@@ -32,16 +32,6 @@ resource "aws_s3_bucket" "demo" {
     Owner       = "Gayathri"
   }
 }
-resource "aws_s3_bucket" "live_demo" {
-  bucket = "oidc-demo-live-${data.aws_caller_identity.current.account_id}"
-  tags = {
-    Project     = "oidc-demo"
-    Environment = "dev"
-    ManagedBy   = "terraform"
-    Owner       = "Gayathri"
-    Demo        = "live"
-  }
-}
 output "bucket_name" {
   value = aws_s3_bucket.demo.bucket
 }
